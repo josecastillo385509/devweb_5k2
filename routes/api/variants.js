@@ -1,6 +1,6 @@
 const express = require('express');
 const { validateNumericId } = require('../api/validate-id');
-const controller = require('../controllers/variants');
+const controller = require('../../controllers/variants');
 const { authenticate } = require('../api/authenticate');
 const { authorize } = require('../api/authorize');
 

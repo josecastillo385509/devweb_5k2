@@ -1,6 +1,6 @@
 const express = require('express');
 const { validateObjectId } = require('../api/validate-id');
-const controller = require('../controllers/orders');
+const controller = require('../../controllers/orders');
 const { authenticate } = require('../api/authenticate');
 const { authorize } = require('../api/authorize');
 const { orderOwner, orderOwnerOnUpdate, orderOwnerOnCreate } = require('../api/ownership');

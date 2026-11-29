@@ -1,5 +1,5 @@
 const express = require('express');
-const controller = require('../controllers/permissions');
+const controller = require('../../controllers/permissions');
 const { authenticate } = require('../api/authenticate');
 const { authorize } = require('../api/authorize');
 

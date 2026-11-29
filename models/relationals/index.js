@@ -2,6 +2,9 @@ const sequelize = require('../../config/sequelize');
 const User = require('./User');
 const Role = require('./Role');
 const Permission = require('./Permission');
+const Product = require('./Product');
+const ProductVariant = require('./ProductVariant');
+
 
 // Role 1 --> N Users
 Role.hasMany(User, {foreignKey: 'role_id', as:'users'});
@@ -27,5 +30,7 @@ Permission.belongsToMany(Role, {
     timestamps: false
 });
 
+Product.hasMany(ProductVariant, { foreignKey: 'product_id', as: 'variants' });
+ProductVariant.belongsTo(Product, { foreignKey: 'product_id', as: 'product' });
 
-module.exports = {sequelize, User, Role, Permission};
+module.exports = {sequelize, User, Role, Permission, Product, ProductVariant};

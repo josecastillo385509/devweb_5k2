@@ -11,7 +11,7 @@
 //                      sí -> si el permiso es "own" se comprueba que el recurso sea del usuario
 //
 // Este middleware NO autentica: debe ir después de `authenticate`. Si no hay req.user responde 401.
-const { can } = require('../rbac/access-control');
+const { can } = require('../../rbac/access-control');
 
 function getForbidden(req) {
   return { message: req.__ ? req.__('errors.forbidden') : 'Forbidden' };
