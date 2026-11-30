@@ -457,7 +457,23 @@ No requieren Docker, MySQL ni MongoDB: usan SQLite en memoria con la misma matri
 
 La API se encuentra desplegada y conectada a bases de datos en la nube para poder probarse en línea sin necesidad de levantar el entorno local.
 
-* **URL de la API en producción:** `https://stride-co-api-r0dw.onrender.com`
+* **URL de la aplicación en producción (Render desde `staging`):**
+  * **Tienda SSR:** `https://stride-co-api-r0dw.onrender.com/`
+  * **Catálogo SSR:** `https://stride-co-api-r0dw.onrender.com/products`
+  * **Inicio de sesión SSR:** `https://stride-co-api-r0dw.onrender.com/login`
+  * **Panel administrativo SSR:** `https://stride-co-api-r0dw.onrender.com/admin`
+  * **API REST (JSON):** `https://stride-co-api-r0dw.onrender.com/api`
+
+### Qué usuario de demostración usar para probar cada funcionalidad
+
+Ejecutando `npm run seed`, se cargan las siguientes cuentas (contraseña por defecto: `Passw0rd!`):
+
+| Usuario | Rol | Qué puede probar en la interfaz SSR |
+|---|---|---|
+| Sin sesión (público) | — | **F2** (`/` y `/products`), **F3** (`/products/:id`) y **F1** (`/login`). Al intentar abrir `/admin/*` redirige a `/login`. |
+| `admin@stride.co` | `admin` | Acceso completo a **F8** (`/admin/products`: listar, crear, editar, activar/desactivar) y **F11** (`/admin/orders`: listar, ver detalle y actualizar estado). |
+| `sales@stride.co` | `sales` | En **F8** (`/admin/products`) solo lectura (no ve botones de crear/editar/desactivar y recibe `403` si intenta entrar a `/admin/products/new`); en **F11** (`/admin/orders`) puede consultar y cambiar estados de pedidos. |
+| `user@stride.co` | `user` | Sin acceso a **F11** (`/admin/orders` responde `403` con `errors/403.pug`) ni escritura en **F8**. |
 
 ### Cómo se realizó la conexión y el despliegue
 
@@ -480,6 +496,38 @@ No requiere instalación. Solo realiza las peticiones HTTP (desde Postman, Thund
 #### En local (en tu computadora)
 1. Clona el repositorio e instala las dependencias:
    ```bash
-   git clone [https://github.com/josecastillo385509/devweb_5k2.git](https://github.com/josecastillo385509/devweb_5k2.git)
+   git clone https://github.com/josecastillo385509/devweb_5k2.git
    cd devweb_5k2
    npm install
+   ```
+
+---
+
+## Funcionalidades SSR (Entregable 3)
+
+La interfaz web se renderiza completamente en el servidor con **Express + Pug** (`res.render()`), compartiendo la capa de servicios (`services/`), la autenticación JWT, la autorización RBAC (`accesscontrol`) y los catálogos de internacionalización (`es` / `en`) con la API REST.
+
+| ID | Funcionalidad | Rutas | Permiso | Responsable | Evidencia |
+|---|---|---|---|---|---|
+| **F1** | Inicio y cierre de sesión | `GET /login`, `POST /login`, `POST /logout` | Pública | Emilio Eduardo Sánchez Fuentes | [docs/ssr/](docs/ssr/) |
+| **F2** | Inicio y catálogo con búsqueda, filtro y paginación | `GET /`, `GET /products?q=&category=&page=` | Pública | José Armando Castillo Navarrete | [docs/ssr/](docs/ssr/) |
+| **F3** | Detalle de producto | `GET /products/:id` | Pública | Gadiel Isaac Vázquez Meraz | [docs/ssr/](docs/ssr/) |
+| **F8** | Administración de productos | `GET /admin/products`, `GET /admin/products/new`, `POST /admin/products`, `GET /admin/products/:id/edit`, `POST /admin/products/:id`, `POST /admin/products/:id/delete` | `products:*:any` (`create`, `read`, `update`, `delete`) | Rubén Iván García Meléndez | [docs/ssr/](docs/ssr/) |
+| **F11** | Administración de pedidos | `GET /admin/orders?status=`, `GET /admin/orders/:id`, `POST /admin/orders/:id/status` | `orders:read:any`, `orders:update:any` | Equipo Stride & Co. | [docs/ssr/](docs/ssr/) |
+
+### Cómo se guarda la sesión en las vistas
+
+1. Al enviar `POST /login`, `controllers/web/auth.js` valida las credenciales contra el modelo `User` y `bcrypt` mediante `services/auth.service.js` (los usuarios con `active = false` son rechazados).
+2. Con credenciales válidas se firma el mismo JWT que emite la API y se guarda en una cookie `access_token` con bandera `httpOnly: true` y `sameSite: 'lax'`.
+3. El middleware `routes/api/authenticate.js` extrae el token desde `req.cookies.access_token` (en navegación web) o desde el encabezado `Authorization: Bearer <token>` (en clientes de la API). Si una ruta web protegida no cuenta con sesión válida, redirige (`302`) a `/login?returnTo=...` para volver a la página solicitada tras iniciar sesión.
+4. `POST /logout` elimina la cookie `access_token` y redirige a la tienda (`/`).
+5. Los mensajes de confirmación tras cada acción de escritura siguen el patrón **Post/Redirect/Get (PRG)** mediante una cookie efímera de un solo uso (`utils/flash.js`), y la preferencia de idioma (`ES` / `EN`) se conserva en la cookie `lang`.
+
+### Cómo agregar una pantalla nueva
+
+1. **Servicio (`services/<recurso>.service.js`)**: implementar las consultas Sequelize o Mongoose y las reglas de negocio/validación para que puedan reutilizarlas tanto la API como las vistas web.
+2. **Controller web (`controllers/web/<modulo>.js`)**: consumir el servicio, manejar errores con `next(err)` y responder con `res.render('...', { title, metaDescription, ... })` (o `400` conservando valores cuando falle una validación y `302` con `setFlash` cuando sea válido).
+3. **Ruta web (`routes/web/*.js`)**: registrar `GET` y `POST` aplicando `authenticate` y `authorize(recurso, acción, alcance)` cuando la vista sea protegida.
+4. **Vista Pug (`views/.../*.pug`)**: extender `layouts/store.pug` o `layouts/admin.pug`, reutilizar `partials/` y `mixins/`, usar únicamente interpolación escapada (`=` y `#{}`) y traducir textos con `__('clave')`.
+5. **Traducciones (`locales/es.json` y `locales/en.json`)**: agregar exactamente las mismas claves en ambos archivos y ejecutar `npm run lint`, `npm test` y `npm run test:e2e`.
+
