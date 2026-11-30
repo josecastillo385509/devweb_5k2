@@ -1,0 +1,11 @@
+extends ../layouts/store
+
+block content
+  .container.py-5.text-center
+    .store-panel.mx-auto(style='max-width:560px')
+      .display-3.fw-bold.text-secondary 404
+      h2.fw-bold.mt-2= __('errorPages.404.title')
+      p.text-secondary= __('errorPages.404.description')
+      a.btn.btn-dark.mt-2(href='/')
+        i.bi.bi-arrow-left.me-1
+        = __('errorPages.backHome')

@@ -1,11 +1,10 @@
 const express = require('express');
-const controller = require('../../controllers/permissions');
-const { authenticate } = require('../api/authenticate');
-const { authorize } = require('../api/authorize');
+const controller = require('../../controllers/api/permissions');
+const { authenticate } = require('./authenticate');
+const { authorize } = require('./authorize');
 
 const router = express.Router();
 
-// Autenticación (401) y después autorización RBAC (403) en cada endpoint
 router.use(authenticate);
 
 router.post('/', authorize('permissions', 'create', 'any'), controller.create);

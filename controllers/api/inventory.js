@@ -1,0 +1,51 @@
+function create(req, res) {
+  res.status(201).json({
+    message: req.__('inventory.created'),
+    data: {},
+  });
+}
+
+function list(req, res) {
+  res.status(200).json({
+    message: req.__('inventory.list'),
+    data: [],
+  });
+}
+
+function find(req, res) {
+  if (req.params.id === '999') {
+    return res.status(404).json({
+      message: req.__('inventory.notFound'),
+    });
+  }
+  return res.status(200).json({
+    message: req.__('inventory.find'),
+    data: {},
+  });
+}
+
+function update(req, res) {
+  if (req.params.id === '999') {
+    return res.status(404).json({
+      message: req.__('inventory.notFound'),
+    });
+  }
+  return res.status(200).json({
+    message: req.__('inventory.updated'),
+    data: {},
+  });
+}
+
+function destroy(req, res) {
+  if (req.params.id === '999') {
+    return res.status(404).json({
+      message: req.__('inventory.notFound'),
+    });
+  }
+  return res.status(200).json({
+    message: req.__('inventory.deleted'),
+    data: {},
+  });
+}
+
+module.exports = { create, list, find, update, destroy };

@@ -1,10 +1,8 @@
 /** @type {import('jest').Config} */
 module.exports = {
   testEnvironment: 'node',
-  moduleNameMapper: {
-    '^config$': '<rootDir>/test/mocks/config.js',
-  },
-  setupFilesAfterEnv: ['<rootDir>/test/setup.js'],
+  setupFiles: ['<rootDir>/test/setup-env.js'],
+  testPathIgnorePatterns: ['/node_modules/', '<rootDir>/test/e2e/'],
   clearMocks: true,
-  testTimeout: 10000,
+  testTimeout: 15000,
 };

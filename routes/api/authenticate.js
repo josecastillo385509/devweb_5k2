@@ -1,11 +1,8 @@
 // Middleware de autenticación.
-// Procesa el header "Authorization: Bearer <token>", verifica el JWT con express-jwt
-// y deja al usuario autenticado en req.user.
 const config = require('config');
 const { expressjwt } = require('express-jwt');
-const { User } = require('../models/relationals');
+const User = require('../../models/relationals/User');
 
-// Verifica firma, expiración, issuer y audience. El payload queda en req.auth.
 function verifyToken(req, res, next) {
   return expressjwt({
     secret: config.get('jwt.secret'),
@@ -15,7 +12,6 @@ function verifyToken(req, res, next) {
   })(req, res, next);
 }
 
-// Busca al usuario del token (req.auth.sub) y valida que siga existiendo y activo.
 async function loadUser(req, res, next) {
   try {
     const user = await User.findByPk(req.auth.sub);
@@ -29,7 +25,6 @@ async function loadUser(req, res, next) {
   }
 }
 
-// Request -> express-jwt (Bearer Token) -> req.auth.sub -> Buscar usuario -> Validar active -> req.user -> next()
 const authenticate = [verifyToken, loadUser];
 
 module.exports = { authenticate };

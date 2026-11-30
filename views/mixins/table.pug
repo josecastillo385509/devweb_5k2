@@ -1,0 +1,14 @@
+mixin dataTable(headers, hasRows, emptyMessage)
+  .card.p-0.overflow-hidden
+    .table-responsive
+      table.table.table-hover.align-middle.mb-0
+        thead.table-light
+          tr
+            each h in headers
+              th= h
+        tbody
+          if hasRows
+            block
+          else
+            tr
+              td.text-center.text-secondary.py-4(colspan=headers.length)= emptyMessage || __('common.emptyTable')

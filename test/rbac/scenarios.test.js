@@ -6,6 +6,7 @@ jest.mock('../../models/documents', () => require('../helpers/fake-documents'));
 const app = require('../../app');
 const { Customer, Order, resetDocuments } = require('../helpers/fake-documents');
 const { resetDatabase, bearer, tokenFor, Role, Permission } = require('../helpers/rbac-db');
+const { Product } = require('../../models/relationals');
 
 let users;        // { admin, sales, user, other }
 let userOrder;    // orden del usuario "user"
@@ -16,6 +17,7 @@ let otherCustomer;
 beforeEach(async () => {
   resetDocuments();
   users = await resetDatabase();
+  await Product.create({ id: 7, name: 'Stride Demo', brand: 'Stride-Co', category: 'Running', price: 1200, active: true });
   userCustomer = await Customer.create({ userID: users.user.id, email: 'user@stride.co' });
   otherCustomer = await Customer.create({ userID: users.other.id, email: 'user2@stride.co' });
   userOrder = await Order.create({ customerId: userCustomer._id, totals: { total: 100 } });
