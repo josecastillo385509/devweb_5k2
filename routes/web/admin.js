@@ -1,6 +1,8 @@
 const express = require('express');
 const createError = require('http-errors');
 const { authenticate } = require('../api/authenticate');
+const { authorize } = require('../api/authorize');
+const adminProductsController = require('../../controllers/web/adminProducts');
 
 const router = express.Router();
 
@@ -15,5 +17,13 @@ router.get('/', (req, res, next) => {
   }
   return next(createError(403));
 });
+
+// F8 — Administración de productos
+router.get('/products', authorize('products', 'read', 'any'), adminProductsController.list);
+router.get('/products/new', authorize('products', 'create', 'any'), adminProductsController.showNew);
+router.post('/products', authorize('products', 'create', 'any'), adminProductsController.create);
+router.get('/products/:id/edit', authorize('products', 'update', 'any'), adminProductsController.showEdit);
+router.post('/products/:id', authorize('products', 'update', 'any'), adminProductsController.update);
+router.post('/products/:id/delete', authorize('products', 'delete', 'any'), adminProductsController.toggleActive);
 
 module.exports = router;

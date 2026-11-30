@@ -1,0 +1,42 @@
+extends ../../layouts/admin
+include ../../mixins/table
+
+block content
+  .d-flex.justify-content-between.align-items-center.mb-3.flex-wrap.gap-2
+    p.tiny.mb-0= __('admin.products.subtitle')
+    if can && can('products', 'create', 'any')
+      a.btn.btn-dark(href='/admin/products/new')
+        i.bi.bi-plus-lg.me-1
+        = __('admin.products.newBtn')
+
+  +dataTable([
+    __('admin.products.colId'),
+    __('admin.products.colProduct'),
+    __('admin.products.colCategory'),
+    __('admin.products.colPrice'),
+    __('admin.products.colStatus'),
+    __('common.actions')
+  ], products && products.length > 0, __('admin.products.empty'))
+    each p in products
+      tr
+        td= p.id
+        td
+          strong= p.name
+          .tiny= p.brand
+        td= __('categories.' + p.category)
+        td= formatCurrency(p.price)
+        td
+          if p.active
+            span.badge.text-bg-success= __('common.active')
+          else
+            span.badge.text-bg-secondary= __('common.inactive')
+        td
+          .d-flex.gap-2.flex-wrap
+            if can && can('products', 'update', 'any')
+              a.btn.btn-sm.btn-outline-primary(href='/admin/products/' + p.id + '/edit')= __('common.edit')
+            if can && can('products', 'delete', 'any')
+              form.d-inline(method='post' action='/admin/products/' + p.id + '/delete')
+                button.btn.btn-sm(
+                  type='submit'
+                  class=(p.active ? 'btn-outline-danger' : 'btn-outline-success')
+                )= p.active ? __('common.deactivate') : __('common.activate')
