@@ -3,6 +3,7 @@ const createError = require('http-errors');
 const { authenticate } = require('../api/authenticate');
 const { authorize } = require('../api/authorize');
 const adminProductsController = require('../../controllers/web/adminProducts');
+const adminOrdersController = require('../../controllers/web/adminOrders');
 
 const router = express.Router();
 
@@ -25,5 +26,10 @@ router.post('/products', authorize('products', 'create', 'any'), adminProductsCo
 router.get('/products/:id/edit', authorize('products', 'update', 'any'), adminProductsController.showEdit);
 router.post('/products/:id', authorize('products', 'update', 'any'), adminProductsController.update);
 router.post('/products/:id/delete', authorize('products', 'delete', 'any'), adminProductsController.toggleActive);
+
+// F11 — Administración de pedidos
+router.get('/orders', authorize('orders', 'read', 'any'), adminOrdersController.list);
+router.get('/orders/:id', authorize('orders', 'read', 'any'), adminOrdersController.detail);
+router.post('/orders/:id/status', authorize('orders', 'update', 'any'), adminOrdersController.updateStatus);
 
 module.exports = router;

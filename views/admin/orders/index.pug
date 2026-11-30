@@ -1,0 +1,41 @@
+extends ../../layouts/admin
+include ../../mixins/table
+include ../../mixins/statusBadge
+
+block content
+  .d-flex.justify-content-between.align-items-center.mb-3.flex-wrap.gap-2
+    p.tiny.mb-0= __('admin.orders.subtitle')
+
+    form.d-flex.gap-2(method='get' action='/admin/orders')
+      select.form-select(name='status' style='width:auto')
+        option(value='' selected=(!status))= __('statuses.all')
+        each st in statuses
+          option(value=st selected=(status === st))= __('statuses.' + st)
+      button.btn.btn-dark(type='submit')= __('common.filter')
+      if status
+        a.btn.btn-outline-secondary(href='/admin/orders')= __('common.clear')
+
+  +dataTable([
+    __('admin.orders.colOrder'),
+    __('admin.orders.colCustomer'),
+    __('admin.orders.colTotal'),
+    __('admin.orders.colStatus'),
+    __('common.actions')
+  ], orders && orders.length > 0, __('admin.orders.empty'))
+    each o in orders
+      tr
+        td
+          strong= '#' + o.id.slice(-6)
+          .tiny= formatDate(o.createdAt)
+        td
+          if o.customerId && typeof o.customerId === 'object'
+            div= o.customerId.name || o.customerId.email || '—'
+            if o.customerId.name && o.customerId.email
+              .tiny= o.customerId.email
+          else
+            span —
+        td= formatCurrency(o.totals.total)
+        td
+          +statusBadge(o.status)
+        td
+          a.btn.btn-sm.btn-outline-dark(href='/admin/orders/' + o.id)= __('admin.orders.viewUpdate')

@@ -1,0 +1,103 @@
+extends ../../layouts/admin
+include ../../mixins/table
+include ../../mixins/statusBadge
+include ../../mixins/formField
+
+block content
+  a.btn.btn-link.text-dark.ps-0.mb-3.text-decoration-none(href='/admin/orders')
+    i.bi.bi-arrow-left.me-1
+    = __('admin.orders.backToOrders')
+
+  .row.g-4
+    .col-lg-8
+      .row.g-3.mb-4
+        .col-md-6
+          .card.p-3.h-100
+            h6.fw-bold= __('admin.orders.customerSection')
+            if order.customerId && typeof order.customerId === 'object'
+              div= order.customerId.name || '—'
+              .tiny= order.customerId.email || ''
+              .tiny= order.customerId.phone || ''
+            else
+              p.text-secondary.mb-0 —
+        .col-md-6
+          .card.p-3.h-100
+            h6.fw-bold= __('admin.orders.shippingSection')
+            - const addr = order.shippingAddress || {};
+            if addr.street || addr.city
+              div= [addr.street, addr.number].filter(Boolean).join(' ')
+              .tiny= [addr.city, addr.state, addr.postalCode, addr.country].filter(Boolean).join(', ')
+            else
+              p.text-secondary.mb-0= __('admin.orders.noAddress')
+
+      h6.fw-bold.mb-2= __('admin.orders.itemsSection')
+      +dataTable([
+        __('admin.orders.colSku'),
+        __('admin.orders.colQty'),
+        __('admin.orders.colUnitPrice'),
+        __('admin.orders.colSubtotal')
+      ], order.items && order.items.length > 0, __('admin.orders.noItems'))
+        each item in order.items
+          tr
+            td
+              strong= item.name
+              .tiny= item.sku
+            td= item.quantity
+            td= formatCurrency(item.unitPrice)
+            td= formatCurrency(Number(item.unitPrice || 0) * Number(item.quantity || 0))
+
+      .card.p-3.mt-3
+        .d-flex.justify-content-between.small.mb-1
+          span= __('admin.orders.subtotal')
+          span= formatCurrency(order.totals.subtotal)
+        .d-flex.justify-content-between.small.mb-1
+          span= __('admin.orders.shipping')
+          span= formatCurrency(order.totals.shipping)
+        if order.totals.discount > 0
+          .d-flex.justify-content-between.small.mb-1
+            span= __('admin.orders.discount')
+            span= '-' + formatCurrency(order.totals.discount)
+        hr.my-2
+        .d-flex.justify-content-between.fw-bold.fs-5
+          span= __('admin.orders.total')
+          span= formatCurrency(order.totals.total)
+
+    .col-lg-4
+      .card.p-3.mb-4
+        .d-flex.justify-content-between.align-items-center.mb-3
+          h6.fw-bold.mb-0= __('admin.orders.historySection')
+          +statusBadge(order.status)
+
+        if order.statusHistory && order.statusHistory.length > 0
+          ol.ps-3.mb-0
+            each h in order.statusHistory
+              li.mb-2
+                strong= __('statuses.' + h.status)
+                .tiny= formatDate(h.changedAt)
+                if h.changedById
+                  .tiny= __('admin.orders.changedBy') + ': ' + h.changedById
+                if h.note
+                  .small.text-secondary= h.note
+        else
+          p.text-secondary.small.mb-0= __('admin.orders.noHistory')
+
+      if can && can('orders', 'update', 'any')
+        .card.p-3
+          h6.fw-bold.mb-3= __('admin.orders.updateSection')
+          include ../../partials/formErrors
+
+          form(method='post' action='/admin/orders/' + order.id + '/status' novalidate)
+            +formField({
+              name: 'status',
+              type: 'select',
+              label: __('admin.orders.newStatusLabel'),
+              value: values.status,
+              options: statuses.map((s) => ({ value: s, label: __('statuses.' + s) }))
+            })
+            +formField({
+              name: 'note',
+              label: __('admin.orders.noteLabel'),
+              placeholder: __('admin.orders.notePlaceholder'),
+              value: values.note
+            })
+            button.btn.btn-dark.w-100(type='submit')= __('admin.orders.updateBtn')
