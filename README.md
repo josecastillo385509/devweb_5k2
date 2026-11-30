@@ -509,11 +509,11 @@ La interfaz web se renderiza completamente en el servidor con **Express + Pug** 
 
 | ID | Funcionalidad | Rutas | Permiso | Responsable | Evidencia |
 |---|---|---|---|---|---|
-| **F1** | Inicio y cierre de sesión | `GET /login`, `POST /login`, `POST /logout` | Pública | Emilio Eduardo Sánchez Fuentes | [docs/ssr/](docs/ssr/) |
-| **F2** | Inicio y catálogo con búsqueda, filtro y paginación | `GET /`, `GET /products?q=&category=&page=` | Pública | José Armando Castillo Navarrete | [docs/ssr/](docs/ssr/) |
-| **F3** | Detalle de producto | `GET /products/:id` | Pública | Gadiel Isaac Vázquez Meraz | [docs/ssr/](docs/ssr/) |
-| **F8** | Administración de productos | `GET /admin/products`, `GET /admin/products/new`, `POST /admin/products`, `GET /admin/products/:id/edit`, `POST /admin/products/:id`, `POST /admin/products/:id/delete` | `products:*:any` (`create`, `read`, `update`, `delete`) | Rubén Iván García Meléndez | [docs/ssr/](docs/ssr/) |
-| **F11** | Administración de pedidos | `GET /admin/orders?status=`, `GET /admin/orders/:id`, `POST /admin/orders/:id/status` | `orders:read:any`, `orders:update:any` | Equipo Stride & Co. | [docs/ssr/](docs/ssr/) |
+| **F1** | Inicio y cierre de sesión | `GET /login`, `POST /login`, `POST /logout` | Pública | Emilio Eduardo Sánchez Fuentes | [Comparación](docs/ssr/f1-login.png) · [Código fuente](docs/ssr/f1-login-source.png) |
+| **F2** | Inicio y catálogo con búsqueda, filtro y paginación | `GET /`, `GET /products?q=&category=&page=` | Pública | José Armando Castillo Navarrete | [Comparación](docs/ssr/f2-catalogo.png) · [Código fuente](docs/ssr/f2-catalogo-source.png) |
+| **F3** | Detalle de producto | `GET /products/:id` | Pública | Gadiel Isaac Vázquez Meraz | [Comparación](docs/ssr/f3-detalle.png) · [Código fuente](docs/ssr/f3-detalle-source.png) |
+| **F8** | Administración de productos | `GET /admin/products`, `GET /admin/products/new`, `POST /admin/products`, `GET /admin/products/:id/edit`, `POST /admin/products/:id`, `POST /admin/products/:id/delete` | `products:*:any` (`create`, `read`, `update`, `delete`) | Rubén Iván García Meléndez | [Comparación](docs/ssr/f8-admin-productos.png) · [Código fuente](docs/ssr/f8-admin-productos-source.png) |
+| **F11** | Administración de pedidos | `GET /admin/orders?status=`, `GET /admin/orders/:id`, `POST /admin/orders/:id/status` | `orders:read:any`, `orders:update:any` | Equipo Stride & Co. | [Comparación](docs/ssr/f11-admin-pedidos.png) · [Código fuente](docs/ssr/f11-admin-pedidos-source.png) |
 
 ### Cómo se guarda la sesión en las vistas
 
