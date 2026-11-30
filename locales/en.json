@@ -1,9 +1,4 @@
 {
-feat/automatized-jest-supertest
-    "auth": {
-        "invalidCredentials": "Invalid Credentials"
-    }
-
   "products": {
     "list": "Products retrieved",
     "notFound": "Product not found",
@@ -86,6 +81,201 @@ feat/automatized-jest-supertest
   "views": {
     "homeTitle": "Home",
     "welcome": "Welcome to %s"
+  },
+  "common": {
+    "brandTagline": "MOVE YOUR WAY",
+    "search": "Search",
+    "filter": "Filter",
+    "clear": "Clear",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "new": "New",
+    "back": "Back",
+    "actions": "Action",
+    "status": "Status",
+    "active": "Active",
+    "inactive": "Inactive",
+    "activate": "Activate",
+    "deactivate": "Deactivate",
+    "emptyTable": "No records available.",
+    "formErrorSummary": "Please fix the highlighted errors in the form.",
+    "prevPage": "Previous",
+    "nextPage": "Next",
+    "pageOf": "Page %s of %s",
+    "footerLinks": "Catalog · Support",
+    "footerRights": "© 2026 Stride-Co. All rights reserved."
+  },
+  "nav": {
+    "home": "Home",
+    "catalog": "Products",
+    "admin": "Admin",
+    "login": "Sign in",
+    "logout": "Sign out",
+    "viewStore": "View store"
+  },
+  "categories": {
+    "all": "All categories",
+    "Running": "Running",
+    "Urbanos": "Urban",
+    "Training": "Training"
+  },
+  "statuses": {
+    "all": "All statuses",
+    "Creado": "Created",
+    "Confirmado": "Confirmed",
+    "Preparando": "Preparing",
+    "Enviado": "Shipped",
+    "Entregado": "Delivered",
+    "Cancelado": "Cancelled"
+  },
+  "store": {
+    "home": {
+      "title": "Stride-Co | Home",
+      "metaDescription": "Official Stride-Co store: running, urban and training footwear.",
+      "badge": "NEW COLLECTION · STRIDE 2026",
+      "heroLine1": "FIND YOUR",
+      "heroLine2": "NEXT STRIDE.",
+      "heroSubtitle": "Urban, athletic and everyday sneakers built to move your way.",
+      "heroCta": "Explore collection",
+      "featuredEyebrow": "Picked for you",
+      "featuredTitle": "Featured",
+      "viewCatalog": "View catalog",
+      "empty": "No featured products are currently available."
+    },
+    "catalog": {
+      "title": "All products",
+      "pageTitle": "Stride-Co | Product Catalog",
+      "metaDescription": "Browse all athletic and urban sneakers available at Stride-Co.",
+      "eyebrow": "Stride-Co / Store",
+      "searchPlaceholder": "Search product...",
+      "viewDetail": "View details",
+      "empty": "No products matched your selected filters."
+    },
+    "detail": {
+      "backToCatalog": "Back to catalog",
+      "variantsLabel": "Available variants (size & color)",
+      "size": "Size",
+      "available": "available",
+      "outOfStock": "Currently out of stock",
+      "noVariants": "This product has no registered variants yet.",
+      "shippingNote": "Nationwide shipping · Real-time stock availability"
+    }
+  },
+  "login": {
+    "pageTitle": "Stride-Co | Sign in",
+    "metaDescription": "Sign in to Stride-Co to access the administration panel.",
+    "headerSubtitle": "Admin panel access",
+    "title": "Sign in",
+    "subtitle": "Enter your registered account credentials.",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "admin@stride.co",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Password",
+    "togglePassword": "Show or hide password",
+    "submit": "Enter admin panel",
+    "demoTitle": "Demo access",
+    "demoEmail": "Email",
+    "demoPassword": "Password",
+    "demoNote": "Accounts created by npm run seed (admin@stride.co / sales@stride.co).",
+    "backToStore": "Back to store",
+    "errors": {
+      "emailRequired": "Please enter a valid email address.",
+      "passwordRequired": "Please enter your password.",
+      "invalidCredentials": "Invalid credentials or inactive account."
+    }
+  },
+  "admin": {
+    "nav": {
+      "sectionLabel": "Admin panel",
+      "breadcrumb": "Stride-Co / Administration",
+      "products": "Products",
+      "orders": "Orders"
+    },
+    "products": {
+      "title": "Products",
+      "pageTitle": "Admin | Products — Stride-Co",
+      "metaDescription": "Manage the Stride-Co product catalog.",
+      "subtitle": "SQL · Product — name, brand, category, price and status.",
+      "newBtn": "New product",
+      "newTitle": "New product",
+      "editTitle": "Edit product",
+      "colId": "ID",
+      "colProduct": "Product",
+      "colCategory": "Category",
+      "colPrice": "Price",
+      "colStatus": "Status",
+      "fieldName": "Name",
+      "fieldBrand": "Brand",
+      "fieldCategory": "Category",
+      "fieldPrice": "Price (MXN)",
+      "fieldDescription": "Description",
+      "fieldActive": "Active product (visible in store)",
+      "created": "Product created successfully.",
+      "updated": "Product updated successfully.",
+      "toggled": "Product status updated.",
+      "empty": "No products registered.",
+      "errors": {
+        "nameRequired": "Name is required (minimum 2 characters).",
+        "brandRequired": "Brand is required.",
+        "categoryInvalid": "Please select a valid category.",
+        "priceInvalid": "Please enter a numeric price greater than 0."
+      }
+    },
+    "orders": {
+      "title": "Orders",
+      "pageTitle": "Admin | Orders — Stride-Co",
+      "metaDescription": "Manage customer orders and status history at Stride-Co.",
+      "subtitle": "MongoDB · orders — items, totals, shipping address and status history.",
+      "detailTitle": "Order detail",
+      "backToOrders": "Back to orders",
+      "colOrder": "Order",
+      "colCustomer": "Customer",
+      "colTotal": "Total",
+      "colStatus": "Status",
+      "viewUpdate": "View / update",
+      "customerSection": "Customer",
+      "shippingSection": "Shipping address",
+      "itemsSection": "Order items",
+      "colSku": "Product / SKU",
+      "colQty": "Quantity",
+      "colUnitPrice": "Unit price",
+      "colSubtotal": "Amount",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "discount": "Discount",
+      "total": "Total",
+      "historySection": "Status history",
+      "changedBy": "User ID",
+      "updateSection": "Update order status",
+      "newStatusLabel": "New status",
+      "noteLabel": "Note",
+      "notePlaceholder": "Optional note",
+      "updateBtn": "Save status",
+      "statusUpdated": "Order updated successfully.",
+      "empty": "No orders found.",
+      "noItems": "No itemized lines in this order.",
+      "noAddress": "No shipping address recorded.",
+      "noHistory": "No status changes recorded.",
+      "errors": {
+        "statusInvalid": "Please select a valid order status.",
+        "noteTooLong": "Note cannot exceed 250 characters."
+      }
+    }
+  },
+  "errorPages": {
+    "403": {
+      "title": "Access denied",
+      "description": "You do not have the required permissions to view this page."
+    },
+    "404": {
+      "title": "Page not found",
+      "description": "The page or resource you requested does not exist or is unavailable."
+    },
+    "500": {
+      "title": "Server error",
+      "description": "An unexpected error occurred while processing your request."
+    },
+    "backHome": "Back to store home"
   }
-main
 }

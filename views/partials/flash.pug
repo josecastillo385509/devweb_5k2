@@ -1,0 +1,5 @@
+if flash && flash.message
+  .alert.alert-dismissible.fade.show(class='alert-' + (flash.type === 'error' ? 'danger' : 'success') role='alert')
+    i.bi.me-2(class=(flash.type === 'error' ? 'bi-exclamation-triangle-fill' : 'bi-check-circle-fill'))
+    span= flash.message
+    button.btn-close(type='button' data-bs-dismiss='alert' aria-label='Close')

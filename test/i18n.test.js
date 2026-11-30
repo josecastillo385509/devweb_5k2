@@ -257,14 +257,12 @@ describe('4.5 Internacionalización (i18n)', () => {
     });
 
     test('verificación estática: los controladores usan req.__ y no textos literales en message', () => {
-      const controllersDir = path.join(__dirname, '..', 'controllers');
+      const controllersDir = path.join(__dirname, '..', 'controllers', 'api');
       const files = fs.readdirSync(controllersDir).filter((f) => f.endsWith('.js') && f !== 'index.js');
 
       for (const file of files) {
         const content = fs.readFileSync(path.join(controllersDir, file), 'utf8');
-        // Debe usar req.__
         expect(content).toMatch(/req\.__\(/);
-        // No debe tener message: 'texto' o message: "texto" hardcodeado
         const hardcodedMatches = content.match(/message:\s*['"`][A-Za-z]/g);
         expect(hardcodedMatches).toBeNull();
       }
@@ -277,7 +275,7 @@ describe('4.5 Internacionalización (i18n)', () => {
         .get('/')
         .set('Accept-Language', 'es');
       expect(res.status).toBe(200);
-      expect(res.text).toContain('Bienvenido a Inicio');
+      expect(res.text).toContain('Productos');
       expect(res.text).toContain('lang="es"');
     });
 
@@ -286,14 +284,15 @@ describe('4.5 Internacionalización (i18n)', () => {
         .get('/')
         .set('Accept-Language', 'en');
       expect(res.status).toBe(200);
-      expect(res.text).toContain('Welcome to Home');
+      expect(res.text).toContain('Products');
       expect(res.text).toContain('lang="en"');
     });
 
-    test('GET /?lang=es renderiza el texto en español', async () => {
+    test('GET /?lang=es renderiza el texto en español y guarda cookie de idioma', async () => {
       const res = await request(app).get('/?lang=es');
       expect(res.status).toBe(200);
-      expect(res.text).toContain('Bienvenido a Inicio');
+      expect(res.text).toContain('Productos');
+      expect(res.headers['set-cookie']?.join(';')).toContain('lang=es');
     });
   });
 });

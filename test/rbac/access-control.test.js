@@ -1,7 +1,7 @@
 // Carga de permisos desde la BD: Role -> Role_Permission -> Permission -> AccessControl
 const { parsePermissionKey } = require('../../rbac/parse-permission');
 const { getAccessControl, invalidateAccessControl, can, buildGrants } = require('../../rbac/access-control');
-const { authorize } = require('../../api/authorize');
+const { authorize } = require('../../routes/api/authorize');
 const { resetDatabase, Role, Permission } = require('../helpers/rbac-db');
 
 describe('parsePermissionKey (recurso:acción:alcance)', () => {

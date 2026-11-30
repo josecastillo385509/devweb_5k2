@@ -1,49 +1,25 @@
 const request = require('supertest');
+const config = require('config');
 const jwt = require('jsonwebtoken');
 const app = require('../app');
-const User = require('../models/relationals/User');
-const { hashPassword } = require('../utils/password');
-const { createMockUser } = require('./setup');
+const { resetDatabase, PASSWORD, User } = require('./helpers/rbac-db');
 
 describe('Auth API (/api/auth)', () => {
-  const userPassword = 'TestPassword123!';
+  let users;
   let validUser;
   let validToken;
 
   beforeEach(async () => {
-    const { securePassword, saltKey } = await hashPassword(userPassword);
-    validUser = createMockUser({
-      id: 1,
-      first_name: 'Auth',
-      last_name: 'Tester',
-      email: 'auth@stride.co',
-      active: true,
-      password_hash: securePassword,
-      salt_key: saltKey,
-    });
-
-    User.findOne = jest.fn().mockImplementation(async ({ where } = {}) => {
-      if (where && where.email === 'auth@stride.co') {
-        return validUser;
-      }
-      return null;
-    });
-
-    User.findByPk = jest.fn().mockImplementation(async (id) => {
-      if (Number(id) === validUser.id) {
-        return validUser;
-      }
-      return null;
-    });
-
+    users = await resetDatabase();
+    validUser = users.admin;
     validToken = jwt.sign(
       { sub: String(validUser.id) },
-      process.env.JWT_SECRET,
+      config.get('jwt.secret'),
       {
-        expiresIn: process.env.JWT_EXPIRES_IN,
-        issuer: process.env.JWT_ISSUER,
-        audience: process.env.JWT_AUDIENCE,
-        algorithm: 'HS256',
+        expiresIn: config.get('jwt.expiresIn'),
+        issuer: config.get('jwt.issuer'),
+        audience: config.get('jwt.audience'),
+        algorithm: config.get('jwt.algorithm'),
       }
     );
   });
@@ -52,18 +28,17 @@ describe('Auth API (/api/auth)', () => {
     test('debe responder 200 y entregar token con credenciales válidas', async () => {
       const res = await request(app)
         .post('/api/auth/login')
-        .send({ email: 'auth@stride.co', password: userPassword });
+        .send({ email: validUser.email, password: PASSWORD });
 
       expect(res.status).toBe(200);
       expect(res.body.message).toBe('Login successful');
       expect(res.body.data).toHaveProperty('token');
       expect(res.body.data.tokenType).toBe('Bearer');
-      expect(res.body.data.expiresIn).toBe(process.env.JWT_EXPIRES_IN);
+      expect(res.body.data.expiresIn).toBe(config.get('jwt.expiresIn'));
 
-      // Verificar que el token generado sea decodificable
-      const decoded = jwt.verify(res.body.data.token, process.env.JWT_SECRET, {
-        issuer: process.env.JWT_ISSUER,
-        audience: process.env.JWT_AUDIENCE,
+      const decoded = jwt.verify(res.body.data.token, config.get('jwt.secret'), {
+        issuer: config.get('jwt.issuer'),
+        audience: config.get('jwt.audience'),
       });
       expect(decoded.sub).toBe(String(validUser.id));
     });
@@ -71,19 +46,19 @@ describe('Auth API (/api/auth)', () => {
     test('debe responder 400 si falta el email', async () => {
       const res = await request(app)
         .post('/api/auth/login')
-        .send({ password: userPassword });
+        .send({ password: PASSWORD });
 
       expect(res.status).toBe(400);
-      expect(res.body.message).toContain('email and password are required');
+      expect(res.body.message).toBe('Email and password are required');
     });
 
     test('debe responder 400 si falta el password', async () => {
       const res = await request(app)
         .post('/api/auth/login')
-        .send({ email: 'auth@stride.co' });
+        .send({ email: validUser.email });
 
       expect(res.status).toBe(400);
-      expect(res.body.message).toContain('email and password are required');
+      expect(res.body.message).toBe('Email and password are required');
     });
 
     test('debe responder 400 si email o password no son strings', async () => {
@@ -92,24 +67,24 @@ describe('Auth API (/api/auth)', () => {
         .send({ email: 12345, password: ['abc'] });
 
       expect(res.status).toBe(400);
-      expect(res.body.message).toContain('email and password are required');
+      expect(res.body.message).toBe('Email and password are required');
     });
 
     test('debe responder 401 si el usuario no existe', async () => {
       const res = await request(app)
         .post('/api/auth/login')
-        .send({ email: 'nonexistent@stride.co', password: userPassword });
+        .send({ email: 'nonexistent@stride.co', password: PASSWORD });
 
       expect(res.status).toBe(401);
       expect(res.body).toHaveProperty('message');
     });
 
     test('debe responder 401 si el usuario existe pero está inactivo', async () => {
-      validUser.active = false;
+      await User.update({ active: false }, { where: { id: validUser.id } });
 
       const res = await request(app)
         .post('/api/auth/login')
-        .send({ email: 'auth@stride.co', password: userPassword });
+        .send({ email: validUser.email, password: PASSWORD });
 
       expect(res.status).toBe(401);
       expect(res.body).toHaveProperty('message');
@@ -118,7 +93,7 @@ describe('Auth API (/api/auth)', () => {
     test('debe responder 401 si la contraseña es incorrecta', async () => {
       const res = await request(app)
         .post('/api/auth/login')
-        .send({ email: 'auth@stride.co', password: 'WrongPassword!' });
+        .send({ email: validUser.email, password: 'WrongPassword!' });
 
       expect(res.status).toBe(401);
       expect(res.body).toHaveProperty('message');
@@ -132,10 +107,7 @@ describe('Auth API (/api/auth)', () => {
         .set('Authorization', `Bearer ${validToken}`);
 
       expect(res.status).toBe(200);
-      expect(res.body).toHaveProperty('email', 'auth@stride.co');
-      expect(res.body).toHaveProperty('first_name', 'Auth');
-      expect(res.body).toHaveProperty('last_name', 'Tester');
-      // No debe exponer contraseñas ni salts
+      expect(res.body).toHaveProperty('email', validUser.email);
       expect(res.body).not.toHaveProperty('password_hash');
       expect(res.body).not.toHaveProperty('salt_key');
     });
@@ -159,12 +131,12 @@ describe('Auth API (/api/auth)', () => {
     test('debe responder 401 si el token expiró', async () => {
       const expiredToken = jwt.sign(
         { sub: String(validUser.id) },
-        process.env.JWT_SECRET,
+        config.get('jwt.secret'),
         {
           expiresIn: '0s',
-          issuer: process.env.JWT_ISSUER,
-          audience: process.env.JWT_AUDIENCE,
-          algorithm: 'HS256',
+          issuer: config.get('jwt.issuer'),
+          audience: config.get('jwt.audience'),
+          algorithm: config.get('jwt.algorithm'),
         }
       );
 
@@ -177,7 +149,7 @@ describe('Auth API (/api/auth)', () => {
     });
 
     test('debe responder 401 si el usuario del token ya no está activo', async () => {
-      validUser.active = false;
+      await User.update({ active: false }, { where: { id: validUser.id } });
 
       const res = await request(app)
         .get('/api/auth/me')

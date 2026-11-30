@@ -1,0 +1,31 @@
+mixin formField(opts)
+  - const hasError = errors && errors[opts.name];
+  .mb-3
+    label.form-label.fw-semibold(for='field_' + opts.name)= opts.label
+    if opts.type === 'textarea'
+      textarea.form-control(
+        id='field_' + opts.name
+        name=opts.name
+        rows=(opts.rows || 3)
+        class=(hasError ? 'is-invalid' : '')
+      )= opts.value || ''
+    else if opts.type === 'select'
+      select.form-select(
+        id='field_' + opts.name
+        name=opts.name
+        class=(hasError ? 'is-invalid' : '')
+      )
+        each opt in (opts.options || [])
+          option(value=opt.value selected=(String(opts.value) === String(opt.value)))= opt.label
+    else
+      input.form-control(
+        id='field_' + opts.name
+        type=(opts.type || 'text')
+        name=opts.name
+        value=(opts.value !== undefined && opts.value !== null ? opts.value : '')
+        step=opts.step
+        placeholder=opts.placeholder
+        class=(hasError ? 'is-invalid' : '')
+      )
+    if hasError
+      .invalid-feedback= __(errors[opts.name])

@@ -1,10 +1,4 @@
 {
- feat/automatized-jest-supertest
-    "auth": {
-        "invalidCredentials": "Credenciales Inválidas"
-    }
-}
-
   "products": {
     "list": "Productos obtenidos",
     "notFound": "Producto no encontrado",
@@ -87,6 +81,201 @@
   "views": {
     "homeTitle": "Inicio",
     "welcome": "Bienvenido a %s"
+  },
+  "common": {
+    "brandTagline": "MOVE YOUR WAY",
+    "search": "Buscar",
+    "filter": "Filtrar",
+    "clear": "Limpiar",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "edit": "Editar",
+    "new": "Nuevo",
+    "back": "Volver",
+    "actions": "Acción",
+    "status": "Estado",
+    "active": "Activo",
+    "inactive": "Inactivo",
+    "activate": "Activar",
+    "deactivate": "Desactivar",
+    "emptyTable": "Sin registros disponibles.",
+    "formErrorSummary": "Por favor corrige los errores marcados en el formulario.",
+    "prevPage": "Anterior",
+    "nextPage": "Siguiente",
+    "pageOf": "Página %s de %s",
+    "footerLinks": "Catálogo · Soporte",
+    "footerRights": "© 2026 Stride-Co. Todos los derechos reservados."
+  },
+  "nav": {
+    "home": "Inicio",
+    "catalog": "Productos",
+    "admin": "Administrador",
+    "login": "Iniciar sesión",
+    "logout": "Cerrar sesión",
+    "viewStore": "Ver tienda"
+  },
+  "categories": {
+    "all": "Todas las categorías",
+    "Running": "Running",
+    "Urbanos": "Urbanos",
+    "Training": "Training"
+  },
+  "statuses": {
+    "all": "Todos los estados",
+    "Creado": "Creado",
+    "Confirmado": "Confirmado",
+    "Preparando": "Preparando",
+    "Enviado": "Enviado",
+    "Entregado": "Entregado",
+    "Cancelado": "Cancelado"
+  },
+  "store": {
+    "home": {
+      "title": "Stride-Co | Inicio",
+      "metaDescription": "Tienda oficial Stride-Co: calzado deportivo, urbano y de entrenamiento.",
+      "badge": "NUEVA COLECCIÓN · STRIDE 2026",
+      "heroLine1": "ENCUENTRA TU",
+      "heroLine2": "SIGUIENTE PASO.",
+      "heroSubtitle": "Tenis urbanos, deportivos y esenciales para moverte a tu ritmo.",
+      "heroCta": "Explorar colección",
+      "featuredEyebrow": "Seleccionados para ti",
+      "featuredTitle": "Destacados",
+      "viewCatalog": "Ver catálogo",
+      "empty": "Aún no hay productos destacados disponibles."
+    },
+    "catalog": {
+      "title": "Todos los productos",
+      "pageTitle": "Stride-Co | Catálogo de productos",
+      "metaDescription": "Explora todos los tenis deportivos y urbanos disponibles en Stride-Co.",
+      "eyebrow": "Stride-Co / Tienda",
+      "searchPlaceholder": "Buscar producto...",
+      "viewDetail": "Ver detalle",
+      "empty": "No se encontraron productos con los filtros seleccionados."
+    },
+    "detail": {
+      "backToCatalog": "Volver al catálogo",
+      "variantsLabel": "Variantes disponibles (talla y color)",
+      "size": "Talla",
+      "available": "disponibles",
+      "outOfStock": "Sin existencias disponibles actualmente",
+      "noVariants": "Este producto aún no tiene variantes registradas.",
+      "shippingNote": "Envío nacional · Disponibilidad consultada en tiempo real"
+    }
+  },
+  "login": {
+    "pageTitle": "Stride-Co | Iniciar sesión",
+    "metaDescription": "Inicia sesión en Stride-Co para acceder al panel administrativo.",
+    "headerSubtitle": "Acceso al panel administrativo",
+    "title": "Iniciar sesión",
+    "subtitle": "Ingresa con tu cuenta registrada.",
+    "emailLabel": "Correo electrónico",
+    "emailPlaceholder": "admin@stride.co",
+    "passwordLabel": "Contraseña",
+    "passwordPlaceholder": "Contraseña",
+    "togglePassword": "Mostrar u ocultar contraseña",
+    "submit": "Entrar al panel",
+    "demoTitle": "Acceso de demostración",
+    "demoEmail": "Correo",
+    "demoPassword": "Contraseña",
+    "demoNote": "Cuentas creadas con npm run seed (admin@stride.co / sales@stride.co).",
+    "backToStore": "Volver a la tienda",
+    "errors": {
+      "emailRequired": "Ingresa un correo electrónico válido.",
+      "passwordRequired": "Ingresa tu contraseña.",
+      "invalidCredentials": "Credenciales incorrectas o cuenta inactiva."
+    }
+  },
+  "admin": {
+    "nav": {
+      "sectionLabel": "Panel administrativo",
+      "breadcrumb": "Stride-Co / Administración",
+      "products": "Productos",
+      "orders": "Pedidos"
+    },
+    "products": {
+      "title": "Productos",
+      "pageTitle": "Admin | Productos — Stride-Co",
+      "metaDescription": "Administración del catálogo de productos de Stride-Co.",
+      "subtitle": "SQL · Product — nombre, marca, categoría, precio y estado.",
+      "newBtn": "Nuevo producto",
+      "newTitle": "Nuevo producto",
+      "editTitle": "Editar producto",
+      "colId": "ID",
+      "colProduct": "Producto",
+      "colCategory": "Categoría",
+      "colPrice": "Precio",
+      "colStatus": "Estado",
+      "fieldName": "Nombre",
+      "fieldBrand": "Marca",
+      "fieldCategory": "Categoría",
+      "fieldPrice": "Precio (MXN)",
+      "fieldDescription": "Descripción",
+      "fieldActive": "Producto activo (visible en la tienda)",
+      "created": "Producto creado correctamente.",
+      "updated": "Producto actualizado correctamente.",
+      "toggled": "Estado del producto actualizado.",
+      "empty": "No hay productos registrados.",
+      "errors": {
+        "nameRequired": "El nombre es obligatorio (mínimo 2 caracteres).",
+        "brandRequired": "La marca es obligatoria.",
+        "categoryInvalid": "Selecciona una categoría válida.",
+        "priceInvalid": "Ingresa un precio numérico mayor a 0."
+      }
+    },
+    "orders": {
+      "title": "Pedidos",
+      "pageTitle": "Admin | Pedidos — Stride-Co",
+      "metaDescription": "Gestión de pedidos e historial de estados en Stride-Co.",
+      "subtitle": "MongoDB · orders — artículos, totales, dirección e historial de cambios de estado.",
+      "detailTitle": "Detalle del pedido",
+      "backToOrders": "Volver a pedidos",
+      "colOrder": "Pedido",
+      "colCustomer": "Cliente",
+      "colTotal": "Total",
+      "colStatus": "Estado",
+      "viewUpdate": "Ver / actualizar",
+      "customerSection": "Cliente",
+      "shippingSection": "Dirección de envío",
+      "itemsSection": "Artículos del pedido",
+      "colSku": "Producto / SKU",
+      "colQty": "Cantidad",
+      "colUnitPrice": "Precio unitario",
+      "colSubtotal": "Importe",
+      "subtotal": "Subtotal",
+      "shipping": "Envío",
+      "discount": "Descuento",
+      "total": "Total",
+      "historySection": "Historial de estados",
+      "changedBy": "Usuario ID",
+      "updateSection": "Actualizar estado del pedido",
+      "newStatusLabel": "Nuevo estado",
+      "noteLabel": "Nota",
+      "notePlaceholder": "Observación opcional",
+      "updateBtn": "Guardar estado",
+      "statusUpdated": "Pedido actualizado correctamente.",
+      "empty": "No se encontraron pedidos.",
+      "noItems": "Sin artículos detallados en este pedido.",
+      "noAddress": "Sin dirección registrada.",
+      "noHistory": "Sin cambios de estado registrados.",
+      "errors": {
+        "statusInvalid": "Selecciona un estado de pedido válido.",
+        "noteTooLong": "La nota no puede exceder 250 caracteres."
+      }
+    }
+  },
+  "errorPages": {
+    "403": {
+      "title": "Acceso denegado",
+      "description": "No cuentas con los permisos necesarios para acceder a esta página."
+    },
+    "404": {
+      "title": "Página no encontrada",
+      "description": "El recurso o la página que buscas no existe o ya no está disponible."
+    },
+    "500": {
+      "title": "Error del servidor",
+      "description": "Ocurrió un problema inesperado al procesar tu solicitud."
+    },
+    "backHome": "Ir al inicio de la tienda"
   }
 }
- main

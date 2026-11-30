@@ -1,0 +1,13 @@
+extends ../layouts/store
+
+block content
+  .container.py-5.text-center
+    .store-panel.mx-auto(style='max-width:560px')
+      .display-3.fw-bold.text-warning 500
+      h2.fw-bold.mt-2= __('errorPages.500.title')
+      p.text-secondary= __('errorPages.500.description')
+      if errorStack && !isProduction
+        pre.text-start.bg-light.p-3.rounded.small.mt-3= errorStack
+      a.btn.btn-dark.mt-2(href='/')
+        i.bi.bi-arrow-left.me-1
+        = __('errorPages.backHome')

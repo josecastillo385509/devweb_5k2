@@ -1,0 +1,12 @@
+mixin statusBadge(status)
+  -
+    const badgeMap = {
+      Creado: 'text-bg-secondary',
+      Confirmado: 'text-bg-info',
+      Preparando: 'text-bg-warning',
+      Enviado: 'text-bg-primary',
+      Entregado: 'text-bg-success',
+      Cancelado: 'text-bg-danger',
+    };
+    const cls = badgeMap[status] || 'text-bg-light border';
+  span.badge(class=cls)= __('statuses.' + status)

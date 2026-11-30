@@ -8,14 +8,21 @@ describe('App general endpoints and error handling', () => {
     expect(res.headers['content-type']).toMatch(/html/);
   });
 
-  test('GET a ruta inexistente debe responder 404 en formato JSON', async () => {
-    const res = await request(app).get('/ruta-totalmente-inexistente');
+  test('GET a ruta API inexistente debe responder 404 en formato JSON', async () => {
+    const res = await request(app).get('/api/ruta-totalmente-inexistente');
     expect(res.status).toBe(404);
     expect(res.headers['content-type']).toMatch(/json/);
     expect(res.body).toHaveProperty('message');
   });
 
-  test('POST con cuerpo JSON malformado debe responder 400', async () => {
+  test('GET a ruta web inexistente debe responder 404 con HTML renderizado', async () => {
+    const res = await request(app).get('/ruta-totalmente-inexistente');
+    expect(res.status).toBe(404);
+    expect(res.headers['content-type']).toMatch(/html/);
+    expect(res.text).toContain('404');
+  });
+
+  test('POST en /api con cuerpo JSON malformado debe responder 400 en JSON', async () => {
     const res = await request(app)
       .post('/api/products')
       .set('Content-Type', 'application/json')

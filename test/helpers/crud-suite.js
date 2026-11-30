@@ -3,18 +3,7 @@ const app = require('../../app');
 const { resetDatabase, bearer } = require('./rbac-db');
 
 /**
-feat/automatized-jest-supertest
- * Batería de pruebas CRUD para un recurso.
-
- * Batería de pruebas CRUD de un recurso, ejecutada como ADMIN (todos los endpoints están
- * protegidos con authenticate + authorize; la matriz por rol se prueba en test/rbac/).
- *
- main
- * @param {string} resource  nombre del recurso (p. ej. 'users')
- * @param {object} [options]
- * @param {(users) => Promise<string>} [options.seed]  crea un registro existente y devuelve su id
- *                                      (por defecto el recurso es mock y se usa el id '5')
- * @param {object|((users) => object)} [options.createBody]  body válido para el POST
+ * Batería de pruebas CRUD de un recurso, ejecutada como ADMIN.
  */
 function describeCrud(resource, options = {}) {
   const base = `/api/${resource}`;
@@ -32,13 +21,11 @@ function describeCrud(resource, options = {}) {
       }
     });
 
-    // AUTENTICACIÓN
     test('sin token responde 401', async () => {
       const res = await request(app).get(base);
       expect(res.status).toBe(401);
     });
 
-    // READ
     test('GET / responde 200 con { message, data }', async () => {
       const res = await request(app).get(base).set(auth);
       expect(res.status).toBe(200);
@@ -54,23 +41,8 @@ function describeCrud(resource, options = {}) {
       expect(res.body).toHaveProperty('data');
     });
 
-    // CREATE
     test('POST / responde 201 con { message, data }', async () => {
-feat/automatized-jest-supertest
-      const payload = {
-        example: 'value',
-        name: 'Test',
-        lastName: 'User',
-        email: 'test@example.com',
-        password: 'Password123!',
-        key: 'test_key',
-        description: 'Test description',
-        userID: 1,
-      };
-      const res = await request(app).post(base).send(payload);
-
       const res = await request(app).post(base).set(auth).send(createBody);
- main
       expect(res.status).toBe(201);
       expect(typeof res.body.message).toBe('string');
       expect(res.body).toHaveProperty('data');
@@ -87,15 +59,13 @@ feat/automatized-jest-supertest
       expect(res.body).toHaveProperty('message');
     });
 
-    // UPDATE
     test('PUT /:id responde 200 con { message, data }', async () => {
-      const res = await request(app).put(`${base}/${id}`).set(auth).send({ example: 'value' });
+      const res = await request(app).put(`${base}/${id}`).set(auth).send({ name: 'Updated' });
       expect(res.status).toBe(200);
       expect(typeof res.body.message).toBe('string');
       expect(res.body).toHaveProperty('data');
     });
 
-    // DELETE
     test('DELETE /:id responde 200 con { message, data }', async () => {
       const res = await request(app).delete(`${base}/${id}`).set(auth);
       expect(res.status).toBe(200);
@@ -103,7 +73,6 @@ feat/automatized-jest-supertest
       expect(res.body).toHaveProperty('data');
     });
 
-    // Rutas / métodos inexistentes
     test('una subruta desconocida responde 404 en JSON', async () => {
       const res = await request(app).get(`${base}/${id}/nada`).set(auth);
       expect(res.status).toBe(404);
