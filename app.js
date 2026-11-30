@@ -7,6 +7,7 @@ const logger = require('morgan');
 const { i18nMiddleware } = require('./config/i18n');
 const { flashMiddleware } = require('./utils/flash');
 
+const { attachOptionalUser } = require('./routes/api/authenticate');
 const indexApiRouter = require('./routes/api/index');
 const authApiRouter = require('./routes/api/auth');
 const usersApiRouter = require('./routes/api/users');
@@ -44,13 +45,14 @@ app.use(i18nMiddleware);
 app.use(flashMiddleware);
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Valores por defecto para plantillas Pug
+// Valores por defecto y sesión opcional para plantillas Pug
 app.use((req, res, next) => {
   res.locals.currentUser = null;
   res.locals.can = () => false;
   res.locals.isProduction = process.env.NODE_ENV === 'production';
   next();
 });
+app.use(attachOptionalUser);
 
 // Health check y rutas API (JSON)
 app.use('/health', indexApiRouter);
