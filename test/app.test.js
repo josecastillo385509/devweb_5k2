@@ -1,5 +1,10 @@
 const request = require('supertest');
 const app = require('../app');
+const { sequelize } = require('../models/relationals');
+
+beforeAll(async () => {
+  await sequelize.sync();
+});
 
 describe('App general endpoints and error handling', () => {
   test('GET / debe responder 200 con contenido HTML', async () => {
