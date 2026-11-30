@@ -1,0 +1,34 @@
+extends ../layouts/store
+include ../mixins/productCard
+
+block content
+  .container.py-5
+    .d-flex.justify-content-between.align-items-center.flex-wrap.gap-3.mb-4
+      div
+        span.tiny.text-uppercase.fw-bold= __('store.catalog.eyebrow')
+        h2.fw-bold.mb-0= __('store.catalog.title')
+
+      form.d-flex.flex-wrap.gap-2(method='get' action='/products')
+        input.form-control(
+          type='search'
+          name='q'
+          value=q
+          placeholder=__('store.catalog.searchPlaceholder')
+          style='min-width:200px;width:auto'
+        )
+        select.form-select(name='category' style='width:auto')
+          option(value='' selected=(!category))= __('categories.all')
+          each cat in categories
+            option(value=cat selected=(category === cat))= __('categories.' + cat)
+        button.btn.btn-dark(type='submit')= __('common.search')
+        if q || category
+          a.btn.btn-outline-secondary(href='/products')= __('common.clear')
+
+    .row.g-4
+      each product in products
+        +productCard(product)
+      else
+        .col-12
+          .store-panel.text-center.text-secondary= __('store.catalog.empty')
+
+    include ../partials/pagination

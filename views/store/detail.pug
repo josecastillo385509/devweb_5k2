@@ -1,0 +1,32 @@
+extends ../layouts/store
+
+block content
+  .container.py-5
+    a.btn.btn-link.text-dark.ps-0.mb-3.text-decoration-none(href='/products')
+      i.bi.bi-arrow-left.me-1
+      = __('store.detail.backToCatalog')
+
+    .row.g-4
+      .col-md-6
+        .shoe-art.shoe-art-detail.rounded-4(style='background:' + (product.color || '#e9f1fd'))
+          span.shoe= product.emoji || '👟'
+      .col-md-6
+        span.tiny.text-uppercase= __('categories.' + product.category) + ' / ' + product.brand
+        h1.fw-bold.mt-2= product.name
+        h3.fw-bold= formatCurrency(product.price)
+        p.text-secondary.py-3= product.description
+
+        label.form-label.fw-semibold(for='variantSelect')= __('store.detail.variantsLabel')
+        if product.variants && product.variants.length > 0
+          select#variantSelect.form-select.mb-3
+            each v in product.variants
+              option(value=v.id disabled=(v.available <= 0))
+                = __('store.detail.size') + ' ' + v.size + ' · ' + v.color + ' — ' + v.available + ' ' + __('store.detail.available')
+          if product.totalAvailable <= 0
+            .alert.alert-secondary.py-2.small= __('store.detail.outOfStock')
+        else
+          p.text-secondary.small= __('store.detail.noVariants')
+
+        p.tiny.mt-3
+          i.bi.bi-truck.me-1
+          = __('store.detail.shippingNote')
